@@ -1,0 +1,2 @@
+{ "parent": "minecraft:item/generated",
+  "textures": { "layer0": "elementalbg:item/element_core", "layer1": "elementalbg:item/element_core_heart" } }

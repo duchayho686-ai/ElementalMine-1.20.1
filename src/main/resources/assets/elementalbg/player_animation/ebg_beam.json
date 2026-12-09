@@ -1,0 +1,81 @@
+{
+ "version": 3,
+ "name": "ebg_beam",
+ "author": "elementalbg",
+ "description": "ElementalMine animation (arms only)",
+ "emote": {
+  "isLoop": false,
+  "returnTick": 0,
+  "beginTick": 0,
+  "endTick": 28,
+  "stopTick": 29,
+  "degrees": false,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": 0.0,
+     "yaw": 0.0
+    },
+    "leftArm": {
+     "pitch": 0.0,
+     "yaw": 0.0
+    }
+   },
+   {
+    "tick": 3,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -1.62,
+     "yaw": 0.18
+    },
+    "leftArm": {
+     "pitch": -1.62,
+     "yaw": -0.18
+    }
+   },
+   {
+    "tick": 12,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -1.55,
+     "yaw": 0.15
+    },
+    "leftArm": {
+     "pitch": -1.55,
+     "yaw": -0.15
+    }
+   },
+   {
+    "tick": 22,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -1.6,
+     "yaw": 0.18
+    },
+    "leftArm": {
+     "pitch": -1.6,
+     "yaw": -0.18
+    }
+   },
+   {
+    "tick": 28,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": 0.0,
+     "yaw": 0.0
+    },
+    "leftArm": {
+     "pitch": 0.0,
+     "yaw": 0.0
+    }
+   }
+  ]
+ }
+}

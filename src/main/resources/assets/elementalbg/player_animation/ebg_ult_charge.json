@@ -1,0 +1,100 @@
+{
+ "version": 3,
+ "name": "ebg_ult_charge",
+ "author": "elementalbg",
+ "description": "ElementalMine animation (arms only)",
+ "emote": {
+  "isLoop": true,
+  "returnTick": 8,
+  "beginTick": 0,
+  "endTick": 24,
+  "stopTick": 80,
+  "degrees": false,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTQUAD",
+    "turn": 0,
+    "rightArm": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftArm": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "rightLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "EASEOUTCUBIC",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -2.9,
+     "roll": 0.35
+    },
+    "leftArm": {
+     "pitch": -2.9,
+     "roll": -0.35
+    },
+    "rightLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    }
+   },
+   {
+    "tick": 16,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -3.05,
+     "roll": 0.45
+    },
+    "leftArm": {
+     "pitch": -3.05,
+     "roll": -0.45
+    },
+    "rightLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    }
+   },
+   {
+    "tick": 24,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -2.9,
+     "roll": 0.35
+    },
+    "leftArm": {
+     "pitch": -2.9,
+     "roll": -0.35
+    },
+    "rightLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    }
+   }
+  ]
+ }
+}

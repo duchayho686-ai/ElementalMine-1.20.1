@@ -1,0 +1,12 @@
+build/
+run/
+run-data/
+.gradle/
+out/
+*.iml
+.idea/
+__pycache__/
+*.pyc
+.DS_Store
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
