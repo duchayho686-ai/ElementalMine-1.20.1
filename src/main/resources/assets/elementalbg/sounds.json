@@ -1,0 +1,47 @@
+{
+  "spell_cast": {
+    "subtitle": "subtitles.elementalbg.spell_cast",
+    "sounds": [
+      {
+        "name": "minecraft:entity.evoker.cast_spell",
+        "type": "event"
+      }
+    ]
+  },
+  "spell_impact": {
+    "subtitle": "subtitles.elementalbg.spell_impact",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event"
+      }
+    ]
+  },
+  "spell_ultimate": {
+    "subtitle": "subtitles.elementalbg.spell_ultimate",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event"
+      }
+    ]
+  },
+  "element_unlock": {
+    "subtitle": "subtitles.elementalbg.element_unlock",
+    "sounds": [
+      {
+        "name": "minecraft:ui.toast.challenge_complete",
+        "type": "event"
+      }
+    ]
+  },
+  "fusion_complete": {
+    "subtitle": "subtitles.elementalbg.fusion_complete",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.activate",
+        "type": "event"
+      }
+    ]
+  }
+}

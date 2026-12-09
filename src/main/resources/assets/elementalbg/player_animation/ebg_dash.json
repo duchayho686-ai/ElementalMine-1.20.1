@@ -1,0 +1,66 @@
+{
+ "version": 3,
+ "name": "ebg_dash",
+ "author": "elementalbg",
+ "description": "ElementalMine animation (arms only)",
+ "emote": {
+  "isLoop": false,
+  "returnTick": 0,
+  "beginTick": 0,
+  "endTick": 12,
+  "stopTick": 15,
+  "degrees": false,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEOUTCUBIC",
+    "turn": 0,
+    "rightArm": {
+     "pitch": 0.0
+    },
+    "leftArm": {
+     "pitch": 0.0
+    }
+   },
+   {
+    "tick": 2,
+    "easing": "EASEOUTCUBIC",
+    "turn": 0,
+    "rightArm": {
+     "pitch": 0.9,
+     "roll": 0.25
+    },
+    "leftArm": {
+     "pitch": 0.9,
+     "roll": -0.25
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "EASEINOUTQUAD",
+    "turn": 0,
+    "rightArm": {
+     "pitch": 0.8,
+     "roll": 0.2
+    },
+    "leftArm": {
+     "pitch": 0.8,
+     "roll": -0.2
+    }
+   },
+   {
+    "tick": 12,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftArm": {
+     "pitch": 0.0,
+     "roll": 0.0
+    }
+   }
+  ]
+ }
+}

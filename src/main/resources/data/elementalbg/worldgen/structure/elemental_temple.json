@@ -1,0 +1,7 @@
+{
+  "type": "elementalbg:elemental_temple",
+  "biomes": "#elementalbg:has_structure/elemental_temple",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

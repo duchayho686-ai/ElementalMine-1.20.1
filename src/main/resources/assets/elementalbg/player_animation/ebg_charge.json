@@ -1,0 +1,59 @@
+{
+ "version": 3,
+ "name": "ebg_charge",
+ "author": "elementalbg",
+ "description": "ElementalMine animation (arms only)",
+ "emote": {
+  "isLoop": false,
+  "returnTick": 0,
+  "beginTick": 0,
+  "endTick": 6,
+  "stopTick": 40,
+  "degrees": false,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTQUAD",
+    "turn": 0,
+    "rightArm": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "leftArm": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    }
+   },
+   {
+    "tick": 4,
+    "easing": "EASEOUTCUBIC",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -1.35,
+     "yaw": -0.45,
+     "roll": 0.0
+    },
+    "leftArm": {
+     "pitch": -1.35,
+     "yaw": 0.45,
+     "roll": 0.0
+    }
+   },
+   {
+    "tick": 6,
+    "easing": "EASEINOUTQUAD",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -1.25,
+     "yaw": -0.5
+    },
+    "leftArm": {
+     "pitch": -1.25,
+     "yaw": 0.5
+    }
+   }
+  ]
+ }
+}

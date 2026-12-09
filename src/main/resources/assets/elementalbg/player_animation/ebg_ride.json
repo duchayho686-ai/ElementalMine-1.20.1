@@ -1,0 +1,79 @@
+{
+ "version": 3,
+ "name": "ebg_ride",
+ "author": "elementalbg",
+ "description": "ElementalMine animation (arms only)",
+ "emote": {
+  "isLoop": true,
+  "returnTick": 0,
+  "beginTick": 0,
+  "endTick": 24,
+  "stopTick": 9999,
+  "degrees": false,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -0.5,
+     "roll": 1.25
+    },
+    "leftArm": {
+     "pitch": -0.3,
+     "roll": -1.2
+    },
+    "rightLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    }
+   },
+   {
+    "tick": 12,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -0.5,
+     "roll": 1.37
+    },
+    "leftArm": {
+     "pitch": -0.3,
+     "roll": -1.3199999999999998
+    },
+    "rightLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    }
+   },
+   {
+    "tick": 24,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -0.5,
+     "roll": 1.25
+    },
+    "leftArm": {
+     "pitch": -0.3,
+     "roll": -1.2
+    },
+    "rightLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftLeg": {
+     "pitch": 0.0,
+     "roll": 0.0
+    }
+   }
+  ]
+ }
+}

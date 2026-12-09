@@ -1,0 +1,179 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "elementalmine"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            // Lodestone, GeckoLib va PlayerAnimator dung Mixin: can remap refmap trong moi truong dev
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            // Dev only: ./gradlew runClient -Pvfxdemo=all (or fire,water) films every spell's VFX
+            // into run/screenshots. See README section 8. Off when the property is not given.
+            if (project.findProperty('vfxdemo')) {
+                property 'elementalbg.vfxdemo', project.findProperty('vfxdemo').toString()
+                property 'elementalbg.vfxdemo.world', (project.findProperty('vfxdemoWorld') ?: 'ebgdemo').toString()
+                property 'elementalbg.vfxdemo.night', (project.findProperty('vfxdemoNight') ?: 'false').toString()
+                property 'elementalbg.vfxdemo.quit', (project.findProperty('vfxdemoQuit') ?: 'true').toString()
+                property 'elementalbg.vfxdemo.dense', (project.findProperty('vfxdemoDense') ?: 'false').toString()
+                property 'elementalbg.vfxdemo.nopaint', (project.findProperty('vfxdemoNoPaint') ?: 'false').toString()
+                property 'elementalbg.vfxdemo.only', (project.findProperty('vfxdemoOnly') ?: '').toString()
+                property 'elementalbg.vfxdemo.side', (project.findProperty('vfxdemoSide') ?: 'false').toString()
+            }
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+
+        data {
+            workingDirectory project.file('run-data')
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+repositories {
+    maven {
+        name = 'GeckoLib'
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroupByRegex('software\\.bernie.*')
+            includeGroup('com.eliotlash.mclib')
+        }
+    }
+    maven {
+        name = 'KosmX (PlayerAnimator)'
+        url = 'https://maven.kosmx.dev/'
+        content {
+            includeGroup('dev.kosmx.player-anim')
+        }
+    }
+    maven {
+        name = 'BlameJared (Lodestone)'
+        url = 'https://maven.blamejared.com'
+        content {
+            includeGroup('team.lodestar.lodestone')
+            includeGroup('mezz.jei')
+        }
+    }
+    maven {
+        name = 'FirstDarkDev (Photon, LDLib)'
+        url = 'https://maven.firstdarkdev.xyz/snapshots/'
+        content {
+            includeGroup('com.lowdragmc.photon')
+            includeGroup('com.lowdragmc.ldlib')
+        }
+    }
+    maven {
+        name = 'Curios (Lodestone dependency)'
+        url = 'https://maven.theillusivec4.top/'
+        content {
+            includeGroup('top.theillusivec4.curios')
+        }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // 0.7.0: ba thư viện hình ảnh dưới đây là BẮT BUỘC (người chơi cần cài cùng mod).
+    // GeckoLib 4: model 3D động cho thực thể chiêu (rồng, phượng hoàng, thiên thạch...)
+    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-${minecraft_version}:${geckolib_version}")
+
+    // PlayerAnimator: động tác thi triển phép của nhân vật (tụ lực, phóng, chiêu cuối, lướt)
+    implementation fg.deobf("dev.kosmx.player-anim:player-animation-lib-forge:${playeranimator_version}")
+
+    // Lodestone: hạt phát sáng, rung màn hình
+    implementation fg.deobf("team.lodestar.lodestone:lodestone:${minecraft_version}-${lodestone_version}")
+
+    // 0.8.0: Photon (Low-Drag-MC) dựng VFX hạt phát sáng có bloom cho cả 34 nguyên tố. Bắt buộc ở client.
+    // Bản phát hành của Photon đã gói sẵn LDLib bên trong (jar-in-jar); trong môi trường dev thì khai báo LDLib
+    // và MixinExtras riêng vì Forge dev không tự mở jar lồng trong thư viện.
+    implementation fg.deobf("com.lowdragmc.photon:photon-forge-${minecraft_version}:${photon_version}") { transitive = false }
+    implementation fg.deobf("com.lowdragmc.ldlib:ldlib-forge-${minecraft_version}:${ldlib_version}") { transitive = false }
+    runtimeOnly "io.github.llamalad7:mixinextras-forge:0.5.0"
+
+    // (Lodestone kéo theo JEI qua pom, nên repo BlameJared phải cho phép nhóm mezz.jei)
+
+    // Curios: chỉ bật khi cần kiểm tra cùng Curios (-Pwith_curios=true); Lodestone không bắt buộc Curios.
+    if (project.findProperty('with_curios') == 'true') {
+        runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}")
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            forge_version          : forge_version,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            geckolib_version       : geckolib_version,
+            lodestone_version      : lodestone_version,
+            playeranimator_version : playeranimator_version,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

@@ -1,0 +1,68 @@
+{
+ "version": 3,
+ "name": "ebg_ult_release",
+ "author": "elementalbg",
+ "description": "ElementalMine animation (arms only)",
+ "emote": {
+  "isLoop": false,
+  "returnTick": 0,
+  "beginTick": 0,
+  "endTick": 16,
+  "stopTick": 20,
+  "degrees": false,
+  "moves": [
+   {
+    "tick": 0,
+    "easing": "EASEINOUTQUAD",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -2.9,
+     "roll": 0.35
+    },
+    "leftArm": {
+     "pitch": -2.9,
+     "roll": -0.35
+    }
+   },
+   {
+    "tick": 3,
+    "easing": "EASEINBACK",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -1.1,
+     "roll": 0.1
+    },
+    "leftArm": {
+     "pitch": -1.1,
+     "roll": -0.1
+    }
+   },
+   {
+    "tick": 8,
+    "easing": "EASEINOUTQUAD",
+    "turn": 0,
+    "rightArm": {
+     "pitch": -1.2,
+     "roll": 0.15
+    },
+    "leftArm": {
+     "pitch": -1.2,
+     "roll": -0.15
+    }
+   },
+   {
+    "tick": 16,
+    "easing": "EASEINOUTSINE",
+    "turn": 0,
+    "rightArm": {
+     "pitch": 0.0,
+     "roll": 0.0
+    },
+    "leftArm": {
+     "pitch": 0.0,
+     "roll": 0.0
+    }
+   }
+  ]
+ }
+}

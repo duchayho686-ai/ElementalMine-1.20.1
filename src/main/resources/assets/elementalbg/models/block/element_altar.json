@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "elementalbg:block/element_altar_side",
+    "top": "elementalbg:block/element_altar_top",
+    "side": "elementalbg:block/element_altar_side",
+    "bottom": "elementalbg:block/element_altar_bottom"
+  },
+  "elements": [
+    { "from": [1, 0, 1], "to": [15, 4, 15], "faces": {
+      "down": {"texture": "#bottom", "cullface": "down"}, "up": {"texture": "#top"},
+      "north": {"uv": [1, 12, 15, 16], "texture": "#side"}, "south": {"uv": [1, 12, 15, 16], "texture": "#side"},
+      "west": {"uv": [1, 12, 15, 16], "texture": "#side"}, "east": {"uv": [1, 12, 15, 16], "texture": "#side"} } },
+    { "from": [3, 4, 3], "to": [13, 12, 13], "faces": {
+      "north": {"uv": [3, 4, 13, 12], "texture": "#side"}, "south": {"uv": [3, 4, 13, 12], "texture": "#side"},
+      "west": {"uv": [3, 4, 13, 12], "texture": "#side"}, "east": {"uv": [3, 4, 13, 12], "texture": "#side"} } },
+    { "from": [1, 12, 1], "to": [15, 16, 15], "faces": {
+      "down": {"texture": "#bottom"}, "up": {"texture": "#top", "cullface": "up"},
+      "north": {"uv": [1, 0, 15, 4], "texture": "#side"}, "south": {"uv": [1, 0, 15, 4], "texture": "#side"},
+      "west": {"uv": [1, 0, 15, 4], "texture": "#side"}, "east": {"uv": [1, 0, 15, 4], "texture": "#side"} } }
+  ]
+}
